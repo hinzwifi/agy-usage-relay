@@ -1,0 +1,29 @@
+services:
+  relay:
+    build:
+      context: ./relay
+      dockerfile: Dockerfile
+    container_name: agy-usage-relay
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    environment:
+      - API_TOKEN_HASH=${API_TOKEN_HASH}
+      - PUSH_TOKEN_HASH=${PUSH_TOKEN_HASH}
+      - PQ_SHARED_KEY_HEX=${PQ_SHARED_KEY_HEX:-}
+    ports:
+      # Reachable by your existing cloudflared instance at http://192.168.68.124:8780
+      # (and localhost host-poller.py at http://127.0.0.1:8780)
+      - "${RELAY_BIND_HOST:-0.0.0.0}:${RELAY_PORT:-8780}:8780"
+    mem_limit: 192m
+    cpus: "0.5"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8780/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

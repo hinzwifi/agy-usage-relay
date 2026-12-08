@@ -1,0 +1,13 @@
+[Unit]
+Description=Agy Usage Host Poller (pushes sanitized agy usage to Docker relay)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hinzwifi/agy-usage-relay
+ExecStart=/home/hinzwifi/.pyenv/shims/python3 /home/hinzwifi/agy-usage-relay/host-poller/poller.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target
