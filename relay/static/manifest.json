@@ -1,0 +1,13 @@
+{
+  "name": "Agy Usage",
+  "short_name": "Agy Usage",
+  "description": "24/7 Live Antigravity Quota Monitor",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121318",
+  "theme_color": "#121318",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

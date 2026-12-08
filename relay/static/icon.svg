@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Material 3 Expressive Squircle App Icon for Agy Deck -->
+  <rect width="512" height="512" rx="124" fill="#1f2028"/>
+  <rect x="28" y="28" width="456" height="456" rx="104" fill="#2e4280"/>
+  <!-- Orbital Antigravity ring -->
+  <ellipse cx="256" cy="264" rx="158" ry="62" transform="rotate(-22 256 264)" fill="none" stroke="#b6c4ff" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+  <!-- Stylized Antigravity chevron / A-spark -->
+  <path d="M164 364 L244 146 C249 133 263 133 268 146 L348 364" fill="none" stroke="#dce1ff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Terminal prompt bar inside -->
+  <line x1="216" y1="300" x2="296" y2="300" stroke="#b6c4ff" stroke-width="26" stroke-linecap="round"/>
+  <!-- Satellite dot on orbit -->
+  <circle cx="386" cy="196" r="24" fill="#dce1ff"/>
+</svg>

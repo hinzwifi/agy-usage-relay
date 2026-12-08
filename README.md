@@ -1,27 +1,20 @@
-# Agy Usage Relay (Dockge / Docker + Your Existing `cloudflared`)
+# Agy Usage Relay (24/7 Standalone Dockge + `umbrel-cloudflared`)
 
-A standalone, zero-credential Docker container dedicated solely to relaying live Antigravity quota (`agy usage --json`) through your existing **Cloudflare Tunnel (`cloudflared`)** to **Xiaomi Magic Rear** or any phone.
+A single, zero-`.env` Docker container that polls `agy usage --json` **24/7 even when your laptop is off**, serves a **Material 3 Expressive Mobile Web UI (PWA)** with the animated **Atom Mascot**, and powers **Xiaomi Magic Rear** through your existing `umbrel-cloudflared` tunnel.
 
-## Deploy with Dockge (Recommended)
+## Setup in Dockge (Zero `.env` Needed)
 
-1. On your Linux machine where `agy` is installed, generate Argon2id hashes and a 256-bit PQ key:
+1. In **Dockge**, create a new stack (`agy-usage-relay`) and paste [dockge-compose.yml](dockge-compose.yml).
+2. Click **Deploy**, then open the container **Logs** — on first boot it prints your **one-time `agyr_...` token** (stored on disk only as an **Argon2id** hash in `/data/secrets.json`; never logged again).
+3. Sign in `agy` once inside the container (credentials persist in `./data`):
    ```bash
-   python3 scripts/init_secrets.py
+   docker exec -it agy-usage-relay agy
    ```
-   Save the printed `agyr_...` token (for Magic Rear) and copy the `API_TOKEN_HASH`, `PUSH_TOKEN_HASH`, and `PQ_SHARED_KEY_HEX` values from `.env` into Dockge's `.env` editor.
-
-2. In **Dockge**, create a new stack (`agy-usage-relay`) and paste [dockge-compose.yml](dockge-compose.yml) (uses `ghcr.io/hinzwifi/agy-usage-relay:latest`, built automatically by GitHub Actions for `amd64` + `arm64`).
-
-3. Start the host poller on your Linux machine where `agy` runs:
-   ```bash
-   python3 host-poller/poller.py
-   ```
-   *(If Dockge runs on a different LAN machine, set `RELAY_URL=http://<dockge-ip>:8780` in `.env` before starting `poller.py`.)*
-
-4. Point your existing **`cloudflared`** tunnel public hostname to:
+4. In Cloudflare Zero Trust (with your existing `umbrel-cloudflared` — **no extra arguments needed**), route:
    ```text
-   http://192.168.68.124:8780
+   https://agy.<your-domain>  →  http://<your-server-ip>:8780
    ```
-   *(Enable `--post-quantum --protocol quic` on `cloudflared` for X25519MLKEM768 transport PQC; append `?e2e=1` for HKDF-SHA3-512 + AES-256-GCM payload encryption.)*
-
-5. In **Xiaomi Magic Rear (dev)** → Usage → **#3 ANTIGRAVITY** → **Connect Agy Deck**, enter your `https://<your-tunnel-domain>` URL and `agyr_...` token.
+5. Use `https://agy.<your-domain>` + your `agyr_...` token in:
+   - **Mobile Browser (PWA)**: open `https://agy.<your-domain>` and tap **Add to Home Screen**!
+   - **Xiaomi Magic Rear (dev)**: Usage → **#3 ANTIGRAVITY** → **Connect Agy Deck**.
+   - *(Optional E2E PQ payload encryption: append `?e2e=1` to `/api/magic-rear/usage` for HKDF-SHA3-512 + AES-256-GCM using the 256-bit key in `/data/secrets.json`.)*

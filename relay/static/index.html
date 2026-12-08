@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#121318" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Agy Usage — Live Antigravity Quota</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/static/icon-512.png" />
+  <style>
+    :root {
+      --md-surface: #121318;
+      --md-surface-container-low: #1a1b22;
+      --md-surface-container: #1f2028;
+      --md-surface-container-high: #292b35;
+      --md-surface-container-highest: #343642;
+      --md-primary: #b6c4ff;
+      --md-on-primary: #162963;
+      --md-primary-container: #2e4280;
+      --md-on-primary-container: #dce1ff;
+      --md-secondary-container: #3c435a;
+      --md-on-secondary-container: #dce2f9;
+      --md-error: #ffb4ab;
+      --md-error-container: #8c1d18;
+      --md-on-error-container: #ffdad6;
+      --md-on-surface: #e4e2e9;
+      --md-on-surface-variant: #c4c6d0;
+      --md-warn: #f0c674;
+      --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+      --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      font-family: "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--md-surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .supporting { color: var(--md-on-surface-variant); font-size: 13.5px; margin: 0; }
+    button, a { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    :focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+
+    .page {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 38px; height: 38px; border-radius: 12px; }
+    .brand h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .actions { display: flex; gap: 8px; }
+
+    .card {
+      background: var(--md-surface-container);
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card h2 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 200ms var(--ease-spring), background 160ms;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-filled { background: var(--md-primary); color: var(--md-on-primary); }
+    .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .btn-block { width: 100%; min-height: 48px; }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: var(--md-surface-container-highest);
+      color: var(--md-on-surface);
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus { border-color: var(--md-primary); }
+
+    .atom-hero {
+      align-items: center;
+      text-align: center;
+    }
+    .atom-stage {
+      width: 164px;
+      height: 132px;
+      border-radius: 24px;
+      background: var(--md-surface-container-high);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #atomCanvas { image-rendering: pixelated; width: 150px; height: 120px; }
+    .chip {
+      display: inline-flex;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .atom-hero { flex-direction: row; text-align: left; }
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .metric-label { font-size: 15px; font-weight: 600; }
+    .metric-pct { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .ok { color: var(--md-primary); }
+    .warn { color: var(--md-warn); }
+    .danger { color: var(--md-error); }
+
+    .track {
+      height: 12px;
+      background: var(--md-surface-container-highest);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 300ms var(--ease-emphasized);
+    }
+    .fill.ok { background: var(--md-primary); }
+    .fill.warn { background: var(--md-warn); }
+    .fill.danger { background: var(--md-error); }
+
+    .error-banner {
+      background: var(--md-error-container);
+      color: var(--md-on-error-container);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      margin: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.svg" alt="Agy Usage" />
+        <h1>Agy Usage</h1>
+      </div>
+      <div id="topActions" class="actions hidden">
+        <button id="refreshBtn" class="btn btn-tonal">Refresh</button>
+        <button id="signOutBtn" class="btn btn-tonal">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Token Gate -->
+    <section id="authCard" class="card">
+      <h2>Connect to relay</h2>
+      <p class="supporting">Paste the one-time <code>agyr_...</code> token printed in your Dockge container logs on first boot.</p>
+      <form id="tokenForm" style="display:flex;flex-direction:column;gap:12px">
+        <input id="tokenInput" type="password" autocapitalize="none" autocorrect="off" enterkeyhint="go" placeholder="agyr_..." required />
+        <p id="authErr" class="error-banner hidden" role="alert"></p>
+        <button type="submit" class="btn btn-filled btn-block">Connect</button>
+      </form>
+    </section>
+
+    <!-- Live Dashboard -->
+    <section id="dash" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+      <article class="card atom-hero">
+        <div class="atom-stage">
+          <canvas id="atomCanvas" width="150" height="120" aria-label="Antigravity Atom mascot"></canvas>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:inherit">
+          <span id="moodChip" class="chip">Ready</span>
+          <h2 id="moodTitle">Antigravity is ready</h2>
+          <p id="moodSub" class="supporting">24/7 live quota relay</p>
+        </div>
+      </article>
+
+      <div id="metricsGrid" class="grid"></div>
+      <p id="updatedLine" class="supporting mono" style="text-align:center"></p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "agy_relay_token";
+      const $ = (id) => document.getElementById(id);
+      const atomCache = {};
+      let atomState = "idle";
+      let atomFrame = 0;
+      let atomLastTick = 0;
+      let atomRaf = null;
+      let pollTimer = null;
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function fmtReset(iso) {
+        if (!iso) return "Full / idle";
+        const diff = new Date(iso).getTime() - Date.now();
+        if (Number.isNaN(diff) || diff <= 0) return "Refreshing soon";
+        const m = Math.floor(diff / 60000);
+        const d = Math.floor(m / 1440);
+        const h = Math.floor((m % 1440) / 60);
+        const r = m % 60;
+        if (d > 0) return `Resets in ${d}d ${h}h`;
+        if (h > 0) return `Resets in ${h}h ${r}m`;
+        return `Resets in ${r}m`;
+      }
+
+      async function loadAtom(name) {
+        if (atomCache[name]) return atomCache[name];
+        try {
+          const meta = await fetch(`/static/atom/${name}.json`).then((r) => r.json());
+          const img = new Image();
+          await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = `/static/atom/${name}.webp`; });
+          atomCache[name] = { img, meta };
+        } catch (_e) { /* ignore */ }
+      }
+
+      function startAtom() {
+        if (atomRaf) cancelAnimationFrame(atomRaf);
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const loop = (ts) => {
+          const a = atomCache[atomState];
+          if (a) {
+            const durs = a.meta.durations || [100];
+            if (!reduced && ts - atomLastTick >= (durs[atomFrame % durs.length] || 100)) {
+              atomLastTick = ts;
+              atomFrame = (atomFrame + 1) % durs.length;
+            }
+            const c = $("atomCanvas");
+            const ctx = c.getContext("2d");
+            const cols = a.meta.cols || 10;
+            const sx = (atomFrame % cols) * a.meta.w;
+            const sy = Math.floor(atomFrame / cols) * a.meta.h;
+            ctx.imageSmoothingEnabled = false;
+            ctx.clearRect(0, 0, c.width, c.height);
+            ctx.drawImage(a.img, sx, sy, a.meta.w, a.meta.h, 0, 0, c.width, c.height);
+          }
+          atomRaf = requestAnimationFrame(loop);
+        };
+        atomRaf = requestAnimationFrame(loop);
+      }
+
+      function renderData(data) {
+        const limits = data.limits || [];
+        const s5 = limits.find((l) => l.kind === "session");
+        const w7 = limits.find((l) => l.kind === "weekly_all");
+        const used5 = s5 ? Number(s5.percent) : 0;
+        const used7 = w7 ? Number(w7.percent) : 0;
+
+        let mood = { sprite: "idle", chip: "Ready", title: "Antigravity is ready", sub: `${Math.round(100 - used5)}% of 5-hour window remaining` };
+        if (used7 >= 99) mood = { sprite: "sad", chip: "Weekly spent", title: "Weekly limit reached", sub: "Waiting for weekly quota reset" };
+        else if (used5 >= 99) mood = { sprite: "tired", chip: "5h sleep", title: "5-hour window cooling down", sub: fmtReset(s5 && s5.resets_at) };
+        else if (used5 >= 85 || used7 >= 85) mood = { sprite: "angry", chip: "Low quota", title: "Running low on quota", sub: `5h used ${Math.round(used5)}% · Weekly used ${Math.round(used7)}%` };
+        else if (used5 <= 1) mood = { sprite: "dance", chip: "Fresh window", title: "Full 5-hour quota ready", sub: "100% available" };
+        else if (used5 > 10) mood = { sprite: "working", chip: "Active", title: "In progress", sub: `${Math.round(100 - used5)}% remaining in 5-hour window` };
+
+        atomState = mood.sprite;
+        loadAtom(atomState);
+        $("moodChip").textContent = mood.chip;
+        $("moodTitle").textContent = mood.title;
+        $("moodSub").textContent = mood.sub;
+
+        $("metricsGrid").innerHTML = limits.map((l) => {
+          const rem = Math.max(0, Math.min(100, Math.round(100 - Number(l.percent || 0))));
+          const lvl = rem <= 20 ? "danger" : rem <= 45 ? "warn" : "ok";
+          const label = l.kind === "session" ? "Gemini · 5-hour" : l.kind === "weekly_all" ? "Gemini · Weekly" : `${(l.scope && l.scope.model && l.scope.model.display_name) || "3P"} · Weekly`;
+          return (
+            `<article class="card">` +
+              `<div class="metric-top"><span class="metric-label">${esc(label)}</span><span class="metric-pct mono ${lvl}">${rem}%</span></div>` +
+              `<div class="track"><div class="fill ${lvl}" style="width:${rem}%"></div></div>` +
+              `<p class="supporting mono">${esc(fmtReset(l.resets_at))}</p>` +
+            `</article>`
+          );
+        }).join("");
+
+        $("updatedLine").textContent = data.fetched_at ? `Updated ${new Date(data.fetched_at).toLocaleTimeString()}` : "";
+      }
+
+      async function fetchUsage(refresh) {
+        const tok = localStorage.getItem(STORAGE_KEY) || "";
+        if (!tok) { showAuth(); return; }
+        const url = refresh ? "/api/magic-rear/usage?refresh=1" : "/api/magic-rear/usage";
+        const resp = await fetch(url, { headers: { Authorization: `Bearer ${tok}` } });
+        if (resp.status === 401) {
+          localStorage.removeItem(STORAGE_KEY);
+          showAuth("Invalid token. Check your Dockge first-boot logs.");
+          return;
+        }
+        const body = await resp.json();
+        if (!resp.ok) {
+          $("moodChip").textContent = "Waiting";
+          $("moodTitle").textContent = "Sign in agy on server";
+          $("moodSub").textContent = body.detail || "Run: docker exec -it agy-usage-relay agy";
+          atomState = "closed";
+          loadAtom("closed");
+          return;
+        }
+        renderData(body);
+      }
+
+      function schedulePoll() {
+        if (pollTimer) clearTimeout(pollTimer);
+        pollTimer = setTimeout(async () => {
+          try { if (!document.hidden) await fetchUsage(false); } finally { schedulePoll(); }
+        }, 60000);
+      }
+
+      function showAuth(err) {
+        $("authCard").classList.remove("hidden");
+        $("dash").classList.add("hidden");
+        $("topActions").classList.add("hidden");
+        if (err) { $("authErr").textContent = err; $("authErr").classList.remove("hidden"); }
+        else { $("authErr").classList.add("hidden"); }
+      }
+
+      function showDash() {
+        $("authCard").classList.add("hidden");
+        $("dash").classList.remove("hidden");
+        $("topActions").classList.remove("hidden");
+        loadAtom("idle");
+        startAtom();
+        fetchUsage(false);
+        schedulePoll();
+      }
+
+      $("tokenForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const tok = $("tokenInput").value.trim();
+        if (!tok) return;
+        localStorage.setItem(STORAGE_KEY, tok);
+        $("tokenInput").value = "";
+        showDash();
+      });
+      $("refreshBtn").addEventListener("click", () => fetchUsage(true));
+      $("signOutBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        if (pollTimer) clearTimeout(pollTimer);
+        showAuth();
+      });
+      window.addEventListener("beforeunload", () => {
+        if (pollTimer) clearTimeout(pollTimer);
+        if (atomRaf) cancelAnimationFrame(atomRaf);
+      });
+
+      if (localStorage.getItem(STORAGE_KEY)) showDash();
+      else showAuth();
+    })();
+  </script>
+</body>
+</html>
