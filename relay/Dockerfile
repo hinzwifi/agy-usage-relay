@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends \
       bash ca-certificates curl libstdc++6 \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd -r relay && useradd -r -g relay -d /data -m relay
+    && groupadd -g 1000 -r relay && useradd -u 1000 -g 1000 -r -d /data -m relay
 
 WORKDIR /app
 COPY requirements.txt .

@@ -13,7 +13,7 @@ services:
     environment:
       - POLL_SECONDS=60
     volumes:
-      - ./data:/data
+      - agy_relay_data:/data
     ports:
       - "8780:8780"
     mem_limit: 512m
@@ -23,3 +23,6 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+
+volumes:
+  agy_relay_data:
